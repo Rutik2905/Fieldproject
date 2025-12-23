@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Adventure Learning - बालकांचे शिक्षण साहस</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button id="langBtn" class="lang-btn">हिंदी</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 id="title">Kids Adventure Learning</h1>
+            <p id="subtitle">Read, Listen & Speak English</p>
+        </header>
+
+        <!-- Story Selection -->
+        <div class="story-section">
+            <h2 id="selectStory">Select a Story:</h2>
+            <div class="story-buttons">
+                <button class="story-btn" data-story="0">
+                    <span class="emoji">🦁</span>
+                    <span id="story0Name">Brave Lion</span>
+                </button>
+                <button class="story-btn" data-story="1">
+                    <span class="emoji">🧚</span>
+                    <span id="story1Name">Magic Forest</span>
+                </button>
+                <button class="story-btn" data-story="2">
+                    <span class="emoji">🚀</span>
+                    <span id="story2Name">Space Quest</span>
+                </button>
+                <button class="story-btn" data-story="3">
+                    <span class="emoji">🏰</span>
+                    <span id="story3Name">Castle Mystery</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Reading Section -->
+        <div class="reading-section">
+            <h2 id="readingTitle">📖 Reading</h2>
+            <div id="storyContent" class="story-content">
+                <p>Select a story to read...</p>
+            </div>
+        </div>
+
+        <!-- Speaking/Listening Section -->
+        <div class="controls-section">
+            <div class="control-group">
+                <h2 id="listeningTitle">🔊 Listening</h2>
+                <div class="button-group">
+                    <button id="listenBtn" class="action-btn listen-btn">
+                        <span class="emoji">👂</span>
+                        <span id="listenText">Listen to Story</span>
+                    </button>
+                    <button id="stopBtn" class="action-btn stop-btn">
+                        <span class="emoji">⏹️</span>
+                        <span id="stopText">Stop</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sound Effects -->
+            <div class="control-group">
+                <h2 id="soundsTitle">🎵 Sounds</h2>
+                <div class="button-group">
+                    <button class="sound-btn" onclick="playSound('moo')">
+                        <span>🐄 Moo</span>
+                    </button>
+                    <button class="sound-btn" onclick="playSound('woof')">
+                        <span>🐕 Woof</span>
+                    </button>
+                    <button class="sound-btn" onclick="playSound('beep')">
+                        <span>🚗 Beep</span>
+                    </button>
+                    <button class="sound-btn" onclick="playSound('bell')">
+                        <span>🔔 Bell</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fun Actions -->
+            <div class="control-group">
+                <h2 id="actionsTitle">🎉 Fun Actions</h2>
+                <div class="button-group">
+                    <button class="fun-btn" onclick="playAction('clap')">
+                        <span>👏 Clap</span>
+                    </button>
+                    <button class="fun-btn" onclick="playAction('dance')">
+                        <span>💃 Dance</span>
+                    </button>
+                    <button class="fun-btn" onclick="playAction('sing')">
+                        <span>🎤 Sing</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Counting Game Section -->
+        <div class="game-section">
+            <h2 id="countingTitle">🔢 Counting Game</h2>
+            <p id="countingInst">Click the button to count objects!</p>
+            <div class="counting-game">
+                <div id="countingObjects" class="counting-objects"></div>
+                <button id="countBtn" class="game-btn" onclick="playCountingGame()">
+                    <span id="countBtnText">Start Counting</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NEW: Alphabet Game Section -->
+        <div class="game-section">
+            <h2 id="alphabetTitle">🔤 Alphabet Game</h2>
+            <p id="alphabetInst">Pick the correct letter!</p>
+            <div class="alphabet-game">
+                <p id="alphabetQuestion" class="alphabet-question"></p>
+                <div id="alphabetOptions" class="button-group"></div>
+            </div>
+        </div>
+
+        <!-- NEW: Memory Match Game Section -->
+        <div class="game-section">
+            <h2 id="memoryTitle">🎮 Memory Match</h2>
+            <p id="memoryInst">Match the pairs!</p>
+            <div id="memoryGrid" class="memory-grid"></div>
+        </div>
+
+        <!-- NEW: Emoji Drawing Section -->
+        <div class="game-section">
+            <h2 id="drawingTitle">🎨 Emoji Drawing</h2>
+            <p id="drawingInst">Create fun emoji combinations!</p>
+            <div class="drawing-section">
+                <div id="emojiCanvas" class="emoji-canvas">
+                    <span id="selectedEmoji" class="selected-emoji">😊</span>
+                </div>
+                <div class="emoji-selector button-group">
+                    <button class="emoji-btn" onclick="selectEmoji('😊')">😊</button>
+                    <button class="emoji-btn" onclick="selectEmoji('😂')">😂</button>
+                    <button class="emoji-btn" onclick="selectEmoji('🎨')">🎨</button>
+                    <button class="emoji-btn" onclick="selectEmoji('🌟')">🌟</button>
+                    <button class="emoji-btn" onclick="selectEmoji('🚀')">🚀</button>
+                    <button class="emoji-btn" onclick="selectEmoji('❤️')">❤️</button>
+                </div>
+                <button id="clearBtn" class="game-btn" onclick="clearCanvas()">
+                    <span id="clearText">Clear</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NEW: Sound Matching Game Section -->
+        <div class="game-section">
+            <h2 id="soundMatchTitle">🎵 Sound Match Game</h2>
+            <p id="soundMatchInst">Listen and match the sound!</p>
+            <div class="button-group">
+                <button id="playMatchBtn" class="game-btn" onclick="playSoundMatchGame()">
+                    <span id="playMatchText">Play Sound</span>
+                </button>
+                <button id="matchResult" class="game-btn" style="display: none;"></button>
+            </div>
+        </div>
+
+        <!-- Name Writing Section -->
+        <div class="name-section">
+            <h2 id="nameTitle">✏️ Write Your Name</h2>
+            <input type="text" id="nameInput" placeholder="Type your name..." maxlength="20" class="name-input">
+            <div id="rainbowName" class="rainbow-name"></div>
+        </div>
+
+        <!-- Color Changer -->
+        <div class="color-section">
+            <h2 id="colorTitle">🎨 Change Background</h2>
+            <div class="color-buttons">
+                <button class="color-btn" style="background-color: #FF6B6B;" onclick="changeBackground('#FF6B6B')"></button>
+                <button class="color-btn" style="background-color: #4ECDC4;" onclick="changeBackground('#4ECDC4')"></button>
+                <button class="color-btn" style="background-color: #FFE66D;" onclick="changeBackground('#FFE66D')"></button>
+                <button class="color-btn" style="background-color: #95E1D3;" onclick="changeBackground('#95E1D3')"></button>
+                <button class="color-btn" style="background-color: #C7CEEA;" onclick="changeBackground('#C7CEEA')"></button>
+                <button class="color-btn" style="background-color: #FCCB90;" onclick="changeBackground('#FCCB90')"></button>
+            </div>
+        </div>
+
+        <!-- Animated Character -->
+        <div class="character-section">
+            <div id="animatedChar" class="animated-char">😊</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
